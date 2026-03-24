@@ -44,16 +44,18 @@ src/
 - (Optional) Postman or REST client
 
 ### Steps
-1. Clone the repository:
+## Clone the repository:
 git clone https://github.com/YOUR_USERNAME/inventory-module.git
-
 cd inventory-module
 
 ## Build the project
 mvn clean install
+
 ## Run the application
 mvn spring-boot:run
 Application starts on: http://localhost:8080
+
+
 ## API Endpoints
 ### Dealers
 POST /dealers → Create a dealer
@@ -69,6 +71,7 @@ GET /vehicles → List vehicles with filters (model, status, priceMin, priceMax)
 PATCH /vehicles/{id} → Update vehicle
 DELETE /vehicles/{id} → Delete vehicle
 GET /vehicles?subscription=PREMIUM → Vehicles of PREMIUM dealers (tenant-scoped)
+
 #### Admin
 GET /admin/dealers/countBySubscription → Returns count of dealers by subscription type
 Requires header: X-Role: GLOBAL_ADMIN
@@ -86,6 +89,7 @@ Example Request Headers
 X-Tenant-Id: t1
 X-Role: GLOBAL_ADMIN   (only for admin endpoint)
 Content-Type: application/json
+
 ### Notes
 In-memory H2 database used by default; can be replaced with MySQL/Postgres
 Clean architecture ensures separation of concerns and easy maintainability
